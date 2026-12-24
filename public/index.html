@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SPOREFALL — Biohazard Below</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="shell">
+  <header><div class="brand"><span class="sigil">✣</span><div><b>SPOREFALL</b><small>THE ROOTS ARE HUNGRY</small></div></div><div class="topright"><span id="net">OFFLINE RUN</span><button id="soundBtn">SOUND: ON</button></div></header>
+  <main>
+    <section class="gamewrap">
+      <canvas id="game" width="960" height="600" aria-label="Sporefall game"></canvas>
+      <div class="hud top-hud"><div class="stat"><small>VITALITY</small><div class="bar"><i id="hpbar"></i></div><b id="hptext">100 / 100</b></div><div class="stat"><small>MYCELIUM</small><div class="bar green"><i id="xpbar"></i></div><b id="xptext">0 SPORES</b></div><div class="floor" id="floor">DESCENT 01</div></div>
+      <div id="overlay" class="overlay">
+        <div class="panel">
+          <div class="eyebrow">A CO-OP BIOPUNK ROGUELITE</div><h1>THE GARDEN<br><em>REMEMBERS.</em></h1>
+          <p>Descend into a living labyrinth. Harvest mutations, butcher the things that grew wrong, and find out what is breathing beneath the roots.</p>
+          <label>CALLSIGN<input id="name" maxlength="14" value="WANDERER"></label>
+          <div class="roomrow"><button id="solo" class="primary">BEGIN SOLO DESCENT</button></div>
+          <div class="divider"><span>OR PLAY WITH FRIENDS</span></div>
+          <div class="roomrow"><button id="host">HOST A ROOM</button><input id="roomcode" placeholder="ROOM CODE" maxlength="5"><button id="join">JOIN</button></div>
+          <small class="hint">Online co-op requires the game server to be running. Share your 5-character room code.</small>
+          <div class="controls"><span>WASD MOVE</span><span>MOUSE AIM</span><span>CLICK / SPACE ATTACK</span><span>E PICK UP</span><span>SHIFT DASH</span></div>
+        </div>
+      </div>
+      <div id="levelup" class="overlay hidden"><div class="panel"><div class="eyebrow">ADAPTATION DETECTED</div><h2>THE BODY <em>CHANGES.</em></h2><p>Choose a mutation to graft into your nervous system.</p><div id="choices" class="choices"></div></div></div>
+      <div id="dead" class="overlay hidden"><div class="panel"><div class="eyebrow">VITAL SIGNS: ZERO</div><h2>RETURN TO <em>SOIL.</em></h2><p id="runstats"></p><button id="again" class="primary">GROW AGAIN</button></div></div>
+    </section>
+    <aside>
+      <div class="sidehead">FIELD NOTES <span>✣</span></div>
+      <div class="note"><small>DEPTH</small><b id="depth">01</b><p>The deeper you go, the less human the ecosystem becomes.</p></div>
+      <div class="note"><small>GRAFTED MUTATIONS</small><div id="mutations" class="mutations"><span class="empty">No grafts yet.</span></div></div>
+      <div class="note"><small>HARVESTED MATERIAL</small><div class="lootline"><span>✣ Spore clusters</span><b id="spores">0</b></div><div class="lootline"><span>◈ Bio-gel</span><b id="gel">0</b></div></div>
+      <div class="note"><small>BESTIARY</small><div class="enemyrow"><i class="dot mite"></i><span>GNAWER</span><small>COMMON</small></div><div class="enemyrow"><i class="dot brute"></i><span>BULB BRUTE</span><small>ARMORED</small></div><div class="enemyrow"><i class="dot bloom"></i><span>WEEPING BLOOM</span><small>RANGED</small></div></div>
+      <div class="log" id="log"><b>FIELD LOG</b><p>The soil is warm. Something moved below you.</p></div>
+    </aside>
+  </main>
+  <footer><span>BUILD 0.1.0 // EXPERIMENTAL BIOSPHERE</span><span>EVERY DEATH FEEDS THE GARDEN</span></footer>
+</div>
+<script src="game.js"></script>
+</body></html>
